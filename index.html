@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Діагностика ПК: Маршрутний лист</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #007bff;
+            margin: 0;
+        }
+        .character-intro {
+            display: flex;
+            align-items: center;
+            background-color: #e6f7ff;
+            border: 1px solid #b3e0ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+        .character-icon {
+            font-size: 40px;
+            margin-right: 20px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+        .station {
+            margin-bottom: 35px;
+            border-left: 4px solid #007bff;
+            padding-left: 20px;
+            position: relative;
+        }
+        .station::before {
+            content: attr(data-station);
+            position: absolute;
+            left: -22px;
+            top: -5px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .station h2 {
+            color: #0056b3;
+            margin-top: 0;
+        }
+        .tool-box {
+            background-color: #fffbe6;
+            border: 1px solid #ffe58f;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        .tool-box strong {
+            color: #d46b08;
+        }
+        .warning {
+            background-color: #fff1f0;
+            border: 1px solid #ffa39e;
+            color: #cf1322;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .quiz {
+            background-color: #f6f6f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .quiz-question {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .quiz-answer {
+            padding-left: 20px;
+            display: none; /* Сховано для самоперевірки */
+            color: #28a745;
+        }
+        .quiz button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .quiz button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Діагностика комп'ютера</h1>
+            <p>Маршрутний лист юного кібер-детектива</p>
+        </div>
+
+        <div class="character-intro">
+            <div class="character-icon">🤖</div>
+            <div>
+                <p><b>Привіт, Агенте! Мене звати Байт.</b></p>
+                <p>Наш комп'ютер почав "глючити": повільно працює, програми "вилітають", а іноді показує дивні повідомлення. Схоже, у нас проблеми. Твоя місія — провести повну діагностику і з'ясувати, в чому справа. Цей маршрутний лист — твоя інструкція. Почнемо!</p>
+            </div>
+        </div>
+
+        <div class="station" data-station="1">
+            <h2>Станція 1: Первинний огляд (Тріаж)</h2>
+            <p>Перш ніж розбирати комп'ютер, давай визначимо: проблема <b>апаратна</b> (залізо) чи <b>програмна</b> (код)?</p>
+            <ul>
+                <li>💻 <b>Програмний збій (Software):</b> Найчастіша проблема. Це коли "глючить" сама операційна система (Windows, macOS) або окрема програма (гра, браузер).
+                    <br><em>Симптоми:</em> програми зависають, повільна робота, вискакують вікна з помилками, раптова реклама.</li>
+                <li>🔧 <b>Апаратний збій (Hardware):</b> Проблема з фізичними деталями комп'ютера (процесор, пам'ять, жорсткий диск).
+                    <br><em>Симптоми:</em> комп'ютер не вмикається, дивні звуки (писк, скрегіт), "синій екран смерті" (BSOD), зображення на моніторі "сиплеться" артефактами.</li>
+            </ul>
+            <p><b>Висновок Агента:</b> Більшість проблем (до 80%) — програмні. Тому завжди починаємо діагностику з них!</p>
+        </div>
+
+        <div class="station" data-station="2">
+            <h2>Станція 2: Слідство у світі ПЗ (Програмного Забезпечення)</h2>
+            <p>Байт: "Ми в програмному світі. Треба знайти 'шкідника' або 'зламаний' код. Ось твій набір інструментів, Агенте."</p>
+
+            <div class="tool-box">
+                <strong>Інструмент №1: Диспетчер завдань (Task Manager)</strong>
+                <p>Це "пульт управління" твого ПК. Він показує всі процеси, які запущені прямо зараз.</p>
+                <ul>
+                    <li><b>Як викликати:</b> Натисни чарівну комбінацію <code>Ctrl + Shift + Esc</code>.</li>
+                    <li><b>Що шукати:</b> Перейди на вкладку "Процеси". Подивись на стовпці "ЦП" (Процесор) і "Пам'ять". Якщо якась невідома програма "з'їдає" 90-100% ресурсів — це наш головний підозрюваний!</li>
+                    <li><b>Що робити:</b> Виділи підозрілий процес і натисни "Завершити завдання". Якщо комп'ютер одразу "полегшено видихнув" — проблему знайдено.</li>
+                </ul>
+            </div>
+
+            <div class="tool-box" style="margin-top: 20px;">
+                <strong>Інструмент №2: Антивірус та оновлення</strong>
+                <p>Віруси (Malware) — це як застуда для комп'ютера. Вони заважають йому нормально працювати.</p>
+                <ul>
+                    <li><b>Сканування:</b> Запусти повне сканування системи твоїм антивірусом (вбудований Windows Defender або інший).</li>
+                    <li><b>Оновлення:</b> Переконайся, що твій антивірус оновлений.</li>
+                    <li><b>Оновлення ОС:</b> Перевір "Центр оновлення Windows". Можливо, в системі є "дірка", яку Microsoft вже "залатала" в оновленні, а ти його ще не встановив.</li>
+                    <li><b>Драйвери:</b> Драйвер — це програма-перекладач між "залізом" (наприклад, відеокартою) і Windows. Якщо драйвер застарів, гра може не запускатись. Завжди оновлюй драйвери (особливо для відеокарти з сайту NVIDIA або AMD).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="station" data-station="3">
+            <h2>Станція 3: Огляд "Заліза" (Апаратна діагностика)</h2>
+            <p>Байт: "Якщо програми чисті, а комп'ютер все ще 'хворіє', час зазирнути глибше. Можливо, проблема в 'органах' комп'ютера."</p>
+            
+            <div class="warning">
+                <b>УВАГА, АГЕНТЕ!</b> Перш ніж відкривати корпус комп'ютера або щось чіпати всередині, <b>ЗАВЖДИ</b> повністю вимикай його з розетки!
+            </div>
+
+            <ul>
+                <li>
+                    <b>Підозрюваний №1: Перегрів (Висока температура)</b>
+                    <br><em>Симптоми:</em> Комп'ютер гуде, як пилосос, і раптово вимикається під час гри або важкої задачі.
+                    <br><em>Діагностика:</em> Використовуй програми, як <b>HWMonitor</b> або <b>AIDA64</b>. Вони покажуть температуру процесора (CPU) та відеокарти (GPU).
+                    <br><em>Норма:</em> В спокої ~30-50°C. Під навантаженням (в грі) ~70-85°C. Якщо температура перевалює за 90-95°C — це небезпечно!
+                    <br><em>Причина:</em> <b>Пил!</b> Він забиває радіатори і кулери (вентилятори), заважаючи охолодженню.
+                    <br><em>Рішення:</em> Чистка від пилу (найкраще — балончиком зі стисненим повітрям).
+                </li>
+                <li>
+                    <b>Підозрюваний №2: Оперативна пам'ять (RAM)</b>
+                    <br><em>Симптоми:</em> Часті "сині екрани смерті" (BSOD), програми закриваються з незрозумілими помилками, комп'ютер не вмикається і пищить (POST-сигнали).
+                    <br><em>Діагностика:</em> У Windows є вбудований "Засіб діагностики пам'яті" (впиши в пошук "mdsched.exe"). Запусти його і перезавантаж ПК.
+                </li>
+                 <li>
+                    <b>Підозрюваний №3: Жорсткий диск (HDD) або SSD</b>
+                    <br><em>Симптоми:</em> Система дуууже повільно завантажується, файли зникають або не відкриваються, чутно клацання або скрегіт (для HDD).
+                    <br><em>Діагностика:</em> Програма <b>CrystalDiskInfo</b>. Вона читає "паспорт здоров'я" диска (S.M.A.R.T.). Якщо статус "Добре" — все гаразд. Якщо "Тривога" або "Погано" — диск скоро "помре".
+                    <br><em>Рішення:</em> <b>Негайно роби резервну копію (бекап)</b> важливих файлів і готуйся до заміни диска.
+                </li>
+            </ul>
+        </div>
+
+        <div class="station" data-station="4">
+            <h2>Станція 4: Ремонтна майстерня (Усунення збоїв)</h2>
+            <p>Байт: "Ми зібрали докази! Час 'лікувати' пацієнта."</p>
+            
+            <h3>Золоті правила усунення збоїв:</h3>
+            <ol>
+                <li>
+                    <b>"Ви вимикали і вмикали?"</b>
+                    <br>Це не жарт. <b>Перезавантаження</b> очищує оперативну пам'ять і вирішує 70% тимчасових програмних збоїв.
+                </li>
+                <li>
+                    <b>Перевір контакти (тільки при вимкненому ПК!)</b>
+                    <br>Іноді планка оперативної пам'яті (RAM) або відеокарта може трохи "відійти" від свого слота.
+                    <br><em>Рішення для просунутих:</em> Вимкнути ПК, витягти планку RAM, обережно протерти її контакти звичайною гумкою (ластиком) і вставити назад до чіткого *клацання* защіпок.
+                </li>
+                <li>
+                    <b>Відновлення системи (System Restore)</b>
+                    <br>Якщо комп'ютер почав "глючити" після встановлення якоїсь програми або драйвера, "Відновлення системи" може "відкотити" Windows до того стану, коли все працювало добре.
+                </li>
+                <li>
+                    <b>Останній аргумент (програмний)</b>
+                    <br>Якщо нічого не допомагає, вірусів немає, а "залізо" справне — залишається повне <b>перевстановлення Windows</b>. Це як "почати життя з чистого аркуша" для комп'ютера.
+                </li>
+            </ol>
+        </div>
+
+        <div class="station" data-station="✅">
+            <h2>Фінал: Місію виконано!</h2>
+            <p>Байт: "Агенте, чудова робота! Комп'ютер знову в строю, а ти тепер знаєш основи діагностики. Ти справжній кібер-детектив!"</p>
+            
+            <h4>Твій чек-лист профілактики (щоб не "хворіти" знову):</h4>
+            <ul>
+                <li>✅ Завжди оновлюй Windows та антивірус.</li>
+                <li>✅ Не завантажуй програми з підозрілих сайтів.</li>
+                <li>✅ Роби резервні копії важливих фото та документів (на флешку або в хмару).</li>
+                <li>✅ Хоча б раз на рік чисть системний блок від пилу.</li>
+            </ul>
+
+            <div class="quiz">
+                <h3>Міні-тест для самоперевірки</h3>
+                
+                <div class="quiz-question">1. Яка комбінація клавіш викликає "Диспетчер завдань"?</div>
+                <button onclick="document.getElementById('a1').style.display='block'">Показати відповідь</button>
+                <div class="quiz-answer" id="a1">Відповідь: Ctrl + Shift + Esc</div>
+
+                <div class="quiz-question" style="margin-top: 15px;">2. Комп'ютер раптом вимикається під час гри. Найімовірніша апаратна причина?</div>
+                <button onclick="document.getElementById('a2').style.display='block'">Показати відповідь</button>
+                <div class="quiz-answer" id="a2">Відповідь: Перегрів (через пил в системі охолодження).</div>
+
+                <div class="quiz-question" style="margin-top: 15px;">3. Програма CrystalDiskInfo потрібна для...</div>
+                <button onclick="document.getElementById('a3').style.display='block'">Показати відповідь</button>
+                <div class="quiz-answer" id="a3">Відповідь: Перевірки "здоров'я" (S.M.A.R.T.) жорсткого диска або SSD.</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
